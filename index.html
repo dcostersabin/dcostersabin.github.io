@@ -1,164 +1,341 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dcoster</title>
-    <style>
-        :root {
-            --terminal-green: #00ff00;
-            --terminal-black: #000000;
-            --terminal-dark: #0a0a0a;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabin Sharma</title>
+<meta name="description" content="Sabin Sharma, backend engineer and system administrator in Nepal. Python, Go, Linux, cloud and security, with uptime and puns.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d110f'/%3E%3Cpath d='M6 9h20v5H6zm0 9h20v5H6z' fill='%2386d9a2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d110f;--panel:#131916;--line:#28332d;--ink:#d5ded8;--mut:#93a299;--g:#86d9a2}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow-x:clip}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.in{max-width:1200px;margin:auto}
+h1,h2{font-weight:700;line-height:1.18;letter-spacing:-.03em;text-wrap:balance}
+h1{font-size:clamp(30px,3.9vw,48px)}
+h2{font-size:clamp(23px,2.6vw,32px);margin-bottom:16px}
+h2::before{content:"$ ";content:"$ " / "";color:var(--g)}
+.band+.band,.two,.two+.band{border-top:1px solid var(--line)}
+h3{font-size:18px;line-height:1.35;font-weight:700}
+p{max-width:66ch}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--mut)}
+code,pre,.term{font-family:ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;margin-bottom:clamp(24px,4vw,56px)}
+nav b{margin-right:auto;font-size:19px}
+nav a{min-height:44px;display:flex;align-items:center;font-weight:600}
+.hero{padding-top:16px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center}
+.top p{margin:20px 0 28px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:none;color:var(--g);font-weight:600;text-decoration:none;border:1px solid var(--g);border-radius:6px;cursor:pointer}
+.btn:hover{background:var(--g);color:var(--bg)}
 
-        body {
-            background-color: var(--terminal-black);
-            color: var(--terminal-green);
-            font-family: 'Courier New', Courier, monospace;
-            line-height: 1.6;
-            padding: 20px;
-        }
+.rack{position:relative;background:var(--panel);padding:18px 26px;border-radius:8px;border:1px solid var(--line)}
+.rack::before,.rack::after{content:"";position:absolute;top:18px;bottom:18px;width:8px;background:radial-gradient(circle,#2f3c35 2.5px,transparent 3px) 0 0/8px 18px}
+.rack::before{left:8px}.rack::after{right:8px}
+.u{display:grid;grid-template-columns:14px minmax(0,1fr) 38%;gap:12px;align-items:center;width:100%;min-height:58px;margin-bottom:6px;padding:8px 12px;text-align:left;color:var(--ink);background:#1a221e;border:1px solid var(--line);border-radius:4px;cursor:pointer;font-weight:500;line-height:1.2}
+.u:hover,.u[aria-pressed=true]{border-color:var(--g)}
+.u i{width:11px;height:11px;border-radius:50%;background:var(--g)}
+.u.warn i{background:#d9c07c}.u.bad i{background:#dd8078}
+.face{height:28px;border-radius:2px}
+.vent{background:repeating-linear-gradient(90deg,#2f3c35 0 5px,transparent 5px 10px)}
+.disk{background:repeating-linear-gradient(90deg,#2f3c35 0 calc(25% - 4px),transparent calc(25% - 4px) 25%)}
+.port{background:repeating-linear-gradient(90deg,#2f3c35 0 14px,transparent 14px 20px);height:16px}
+.note{background:var(--bg);padding:12px 14px;min-height:86px;border-radius:3px;border:1px solid var(--line);display:flex;align-items:center;max-width:none}
+.rack .note{margin:0;font-size:15px;color:var(--g)}
+.cable{position:absolute;left:0;top:100%;width:100%;height:clamp(60px,9vw,120px);pointer-events:none;overflow:visible}
 
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.stats b{display:block;font-size:clamp(32px,4.2vw,52px);line-height:1;font-weight:700;letter-spacing:-.05em;color:var(--g)}
+.stats span{display:block;margin-top:12px;color:var(--mut);font-size:15px}
 
-        .terminal-window {
-            border: 1px solid var(--terminal-green);
-            border-radius: 5px;
-            margin-bottom: 20px;
-            padding: 20px;
-            background-color: var(--terminal-dark);
-        }
+.two{display:grid;grid-template-columns:1fr 1fr}
+.half{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.two .half:first-child{border-right:1px solid var(--line);padding-left:max(5vw,16px,calc((100vw - 1200px)/2))}
+.two .half:last-child{padding-right:max(5vw,16px,calc((100vw - 1200px)/2))}
+.half>p{margin-bottom:28px;color:var(--mut)}
+.half ul{list-style:none;padding:0}
+.half li{padding:16px 0;border-top:1px solid var(--line);color:var(--mut)}
+.half li b{display:block;color:var(--ink)}
 
-        .terminal-header {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 40px;padding:26px 0;border-top:1px solid var(--line)}
+.job time{color:var(--g);font-size:15px}
+.job ul,.job p{margin-top:10px;color:var(--mut)}
+.job ul{padding-left:20px}
+.job li{margin-bottom:6px;max-width:70ch}
+.commit{margin-top:12px;background:var(--panel);border:1px solid var(--line);color:var(--g);padding:8px 12px;display:inline-block;font-size:14px;border-radius:4px}
 
-        .terminal-button {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 40px;margin-top:32px}
+.skills p{margin-top:6px}
+.skills em{display:block;margin-top:8px;font-style:normal;font-size:15px;color:var(--mut)}
 
-        .red { background-color: #ff5f56; }
-        .yellow { background-color: #ffbd2e; }
-        .green { background-color: #27c93f; }
+.prs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:32px}
+.pr{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:24px}
+.prs.own{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sub{margin-top:48px;font-size:20px}
+.pr h3{font-size:22px}
+.pr p{color:var(--mut);margin-top:12px}
+.pr .meta{color:var(--g);font-size:15px;margin-top:6px}
+.pr pre{margin:18px 0;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:4px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--g)}
+.pr a{margin-top:auto;align-self:flex-start;min-height:44px;display:flex;align-items:center;font-weight:600}
 
-        .prompt::before {
-            content: "$ ";
-            color: var(--terminal-green);
-        }
+.secret{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.code{font-size:clamp(80px,14vw,170px);font-weight:700;letter-spacing:-.07em;line-height:.9;color:var(--g)}
+.secret p+p{margin-top:14px}
+.bar{background:#38463e;color:transparent;user-select:none;border-radius:2px}
 
-        .comment {
-            color: #3f3;
-            opacity: 0.7;
-        }
+.term{background:var(--panel);border-radius:8px;padding:18px;font-size:15px;border:1px solid var(--line)}
+#out{height:270px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#out .c{color:var(--g)}
+.term form{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+.term input{flex:1;min-height:44px;background:none;border:0;font-size:16px;padding:0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chips button{min-height:44px;padding:0 16px;background:none;border:1px solid #46564d;border-radius:6px;cursor:pointer}
+.chips button:hover{border-color:var(--g)}
 
-        .section {
-            margin-bottom: 30px;
-        }
+.shake{list-style:none;padding:0;margin:28px 0;display:grid;gap:10px;max-width:660px}
+.shake li{background:var(--panel);border:1px solid var(--line);padding:14px 18px;border-radius:6px;width:82%}
+.shake li:nth-child(2){margin-left:auto;border-color:var(--g)}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mut)}
+footer .in{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer .btn{color:#dd8078;border-color:#dd8078}footer .btn:hover{background:#dd8078;color:var(--bg)}
 
-        .skills-list {
-            list-style-type: none;
-        }
+dialog{width:100%;height:100%;max-width:none;max-height:none;border:0;background:var(--bg);color:var(--ink);padding:max(8vh,24px) max(8vw,20px)}
+dialog h2{font-size:clamp(28px,5vw,48px)}
+dialog pre{white-space:pre-wrap;font-size:16px;line-height:1.7;margin:24px 0;min-height:240px}
 
-        .skills-list li::before {
-            content: "> ";
-            color: var(--terminal-green);
-        }
-
-        .badge {
-            display: inline-block;
-            border: 1px solid var(--terminal-green);
-            padding: 5px 10px;
-            margin: 5px;
-            border-radius: 15px;
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 40px;
-            opacity: 0.7;
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 10px;
-            }
-
-            .terminal-window {
-                padding: 15px;
-            }
-        }
-    </style>
+@media(max-width:820px){
+.top,.two,.secret,.prs,.prs.own{grid-template-columns:minmax(0,1fr)}
+.two .half{padding-inline:max(5vw,16px)!important;border-right:0!important}
+.two .half+.half{border-top:1px solid var(--line)}
+.stats,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+.job{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+.skills{grid-template-columns:minmax(0,1fr)}
+nav{gap:0 18px}nav b{width:100%}
+.rack{padding-inline:20px}
+.u{grid-template-columns:14px minmax(0,1fr) 28%}
+}
+@media(prefers-reduced-motion:no-preference){
+.u i{animation:blink 2.4s steps(2,jump-none) infinite}
+.u:nth-child(2n) i{animation-duration:1.7s}.u.bad i{animation-duration:.7s}
+@keyframes blink{0%,70%{opacity:1}100%{opacity:.35}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-    <div class="container">
-        <!-- Terminal Window Header -->
-        <div class="terminal-window">
-            <div class="terminal-header">
-                <div class="terminal-button red"></div>
-                <div class="terminal-button yellow"></div>
-                <div class="terminal-button green"></div>
-            </div>
-            <div class="prompt">whoami</div>
-            <h1>Backend Developer (who avoids CSS at all costs)</h1>
-        </div>
 
-        <!-- About Section -->
-        <div class="terminal-window section">
-            <div class="prompt">cat about.txt</div>
-            <p>Backend developer who believes CSS is just a myth and frontend frameworks are conspiracy theories.</p>
-            <br>
-            <div class="prompt">ls skills/backend</div>
-            <div class="badges">
-                <span class="badge">Python</span>
-                <span class="badge">Rust</span>
-                <span class="badge">PostgreSQL</span>
-                <span class="badge">Redis</span>
-                <span class="badge">Docker</span>
-                <span class="badge">Go</span>
-                <span class="badge">Ruby</span>
-            </div>
-        </div>
+<header class="band hero"><div class="in">
+<nav aria-label="Main"><b>Sabin Sharma</b><a href="#work">Work</a><a href="#uptime">Uptime</a><a href="#skills">Skills</a><a href="#opensource">Open source</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a></nav>
+<div class="top">
+<div>
+<h1>I write the backend. Then I'm the one it pages at 3am.</h1>
+<p>Backend engineer and system administrator in Nepal, with 7+ years of building services, running the servers under them, and proving it was DNS.</p>
+<a class="btn" href="#contact">Send me a SYN</a>
+</div>
+<div class="rack">
+<button class="u" aria-pressed="false" data-n="API gateway: I give great responses. Usually 200, always under 500."><i></i>API gateway<span class="face port"></span></button>
+<button class="u" aria-pressed="false" data-n="Database: two tables walk into a bar. I ask, 'May I JOIN you?'"><i></i>Database<span class="face disk"></span></button>
+<button class="u warn" aria-pressed="false" data-n="Cache: I had a great joke here, but it expired."><i></i>Cache<span class="face vent"></span></button>
+<button class="u" aria-pressed="false" data-n="Backups: I've got your back. Up. RAID is still not one."><i></i>Backups<span class="face disk"></span></button>
+<button class="u" aria-pressed="false" data-n="Firewall: my jokes are inbound. Your groans are dropped."><i></i>Firewall<span class="face port"></span></button>
+<button class="u bad" aria-pressed="false" data-n="DNS: it's not me. There's no way it's me. It was me."><i></i>DNS<span class="face vent"></span></button>
+<p class="note" id="note" role="status">All systems punctional. Press a server to query it.</p>
+<svg class="cable" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke-width="3"><path d="M70 0C70 60 120 50 120 130" stroke="#86d9a2" vector-effect="non-scaling-stroke"/><path d="M100 0C100 70 60 60 60 130" stroke="#4d6156" vector-effect="non-scaling-stroke"/><path d="M310 0C310 50 340 70 340 130" stroke="#4d6156" vector-effect="non-scaling-stroke"/></svg>
+</div>
+</div>
+</div></header>
 
-        <!-- Skills Section -->
-        <div class="terminal-window section">
-            <div class="prompt">cat skills.log</div>
-            <ul class="skills-list">
-                <li>Database optimization: 98%</li>
-                <li>API design: 95%</li>
-                <li>System architecture: 92%</li>
-                <li>CSS: 404 Not Found</li>
-                <li>Frontend: Loading... (eternally)</li>
-            </ul>
-        </div>
+<section class="band" aria-label="Key numbers"><div class="in stats">
+<div><b>7+</b><span>years in production, mostly on purpose</span></div>
+<div><b>50+</b><span>client servers managed and hardened</span></div>
+<div><b>40–50</b><span>engineers led across 5+ teams, with no merge conflicts in person</span></div>
+<div><b>3</b><span>major clouds: AWS, Azure and GCP. Forecast: scalable</span></div>
+</div></section>
 
-        <!-- Projects Section -->
-        <div class="terminal-window section">
-            <div class="prompt">ls ~/projects</div>
-            <ul class="skills-list">
-                <li>Amazing backend API (with ugly frontend)</li>
-                <li>Database that scales to infinity (and a UI that looks like Windows 95)</li>
-                <li>Microservices architecture (please don't ask about the UI)</li>
-            </ul>
-        </div>
+<section class="two" id="work" aria-label="What I do">
+<div class="half">
+<h2>Backend: I put the "rest" in REST</h2>
+<p>The part of the app nobody sees until it breaks. I design it so you never have to.</p>
+<ul>
+<li><b>Event-driven systems</b>Microservices, Kafka and MQTT. I'm good at handling messages, just not on weekends.</li>
+<li><b>Multi-tenancy</b>Many tenants, strict isolation, and nobody complains about the noise upstairs.</li>
+<li><b>Identity and access</b>SSO, SAML, OIDC and JWTs. I take identity crises seriously.</li>
+<li><b>Databases</b>Schema design and query tuning. Relationships are hard, so I index them.</li>
+</ul>
+</div>
+<div class="half">
+<h2>Sysadmin: I have root issues</h2>
+<p>Linux, networks and hardware. I keep things boring, which is the highest praise a server can get.</p>
+<ul>
+<li><b>Servers and virtualization</b>Linux fleets, Proxmox and KVM. I contain myself with Docker.</li>
+<li><b>Migrations</b>Moving live systems with little or no downtime. Birds do it yearly; I do it with a rollback plan.</li>
+<li><b>Security and incidents</b>Hardening, malware cleanup and DoS mitigation. Attackers get a ban, not a banner.</li>
+<li><b>Networking</b>Routing, VLANs, VPNs and firewalls. Yes, I network at parties. No, not like that.</li>
+</ul>
+</div>
+</section>
 
-        <!-- Footer -->
-        <div class="footer">
-            <p class="comment">/* This page intentionally left unstyled */</p>
-            <p class="comment">// TODO: Learn CSS (maybe next year)</p>
-        </div>
-    </div>
+<section class="band" id="uptime"><div class="in">
+<h2>Uptime since 2019</h2>
+<p style="margin-bottom:32px;color:var(--mut)">Several upgrades, no unplanned reboots. Coffee was load-balanced throughout.</p>
+<article class="job"><time>Sep 2023 to now</time><div>
+<h3>Cloco Nepal Inc: Senior Engineer, then Staff Senior Engineer</h3>
+<ul>
+<li>Architect multi-tenant, event-driven backends and set engineering standards across teams.</li>
+<li>Manage and harden client servers, take escalations, and share the on-call pager.</li>
+<li>Directed the on-premise server network, from virtualization and storage to routing and DNS.</li>
+<li>Established the company's security practice, along with AI and data-protection policies.</li>
+</ul><code class="commit">git commit -m "fix: turned staff into Staff"</code></div></article>
+<article class="job"><time>Nov 2020 to Aug 2023</time><div>
+<h3>Gurzu Inc: Intern to Lead Software Security Engineer</h3>
+<ul>
+<li>Designed distributed systems whose workers scale with queue demand.</li>
+<li>Built Django and Rails APIs, and ran customer-isolated workloads on Kubernetes.</li>
+<li>Worked on security tooling and production machine learning. The machine learned. So did I.</li>
+</ul><code class="commit">git commit -m "feat: escalated my own privileges (legally)"</code></div></article>
+<article class="job"><time>Jan 2019 to Aug 2020</time><div>
+<h3>Quantum Compilers Technologies: PHP Developer</h3>
+<ul><li>Built Laravel applications, REST APIs and role-based access control.</li></ul>
+<code class="commit">git commit -m "init: $career = 'started';"</code></div></article>
+<article class="job"><time>Education</time><div>
+<h3>Master's in Computer Science, Lincoln University College</h3>
+<p>Before that, a Bachelor's in Information Management from the National College of Computer Studies, where I was university topper in the 7th semester. Peak performance, briefly unthrottled.</p></div></article>
+</div></section>
+
+<section class="band" id="skills"><div class="in">
+<h2>Installed packages</h2>
+<p>All dependencies resolved. Emotional ones are still pending.</p>
+<div class="skills">
+<div><h3>Languages</h3><p>Python, Go, Rust, PHP, Ruby, Java, SQL, Bash</p><em>Some fluent, one Rusty.</em></div>
+<div><h3>Backend</h3><p>Django, FastAPI, Flask, Gin, Rails, Laravel, Axum</p><em>I was framed. Repeatedly.</em></div>
+<div><h3>Data and messaging</h3><p>PostgreSQL, MySQL, MongoDB, Redis, Kafka, MQTT</p><em>Kafka: only the queues are Kafkaesque.</em></div>
+<div><h3>Servers and cloud</h3><p>Linux, Proxmox, Docker, Kubernetes, AWS, Azure, GCP, Nginx</p><em>Head in the cloud, feet on the rack.</em></div>
+<div><h3>Networking and security</h3><p>MikroTik, OpenWrt, WireGuard, Cloudflare, Keycloak, fail2ban</p><em>Fail to plan, plan to fail2ban.</em></div>
+<div><h3>Monitoring</h3><p>Grafana, Prometheus, Splunk, ELK Stack</p><em>I see dead processes.</em></div>
+</div>
+<p style="margin-top:40px"><b>CSS:</b> previously 404 Not Found. Now 206 Partial Content.</p>
+</div></section>
+
+<section class="band" id="opensource"><div class="in">
+<h2>Open source: I have commitment issues, and PRs</h2>
+<p>Some I fixed, some I started. All of it is public, so you can judge me line by line.</p>
+<h3 class="sub">Merged upstream</h3>
+<div class="prs">
+<article class="pr"><h3>mitmproxy</h3><p class="meta">48K+ stars, merged Dec 2022</p>
+<p>An interactive proxy for inspecting HTTP(S) traffic. I let <code>DumpMaster</code> accept an event loop and pass it to its parent class, so developers can subclass it directly.</p>
+<pre>+ feat: DumpMaster takes a loop
+# man in the middle, now in the loop</pre>
+<a href="https://github.com/mitmproxy/mitmproxy/pull/5790">View mitmproxy PR 5790</a></article>
+<article class="pr"><h3>drf-yasg</h3><p class="meta">3.5K+ stars, merged Jul 2025</p>
+<p>A Swagger generator for Django REST Framework. Filter parameters vanished from the docs with django-filter 25 and later. I added a fallback that reads them from the filterset, and they came back.</p>
+<pre>+ fix: restore missing filter params
+# gave the docs their swagger back</pre>
+<a href="https://github.com/axnsan12/drf-yasg/pull/926">View drf-yasg PR 926</a></article>
+</div>
+<h3 class="sub">Built by me</h3>
+<div class="prs own">
+<article class="pr"><h3>djm</h3><p class="meta">Python, on PyPI (alpha)</p>
+<p>Turns Django models into SQL migrations for Go (goose, golang-migrate) and Rust (SQLx, Diesel), for when a prototype grows up.</p>
+<pre>$ pip install djm
+# Django, unchained from Django</pre>
+<a href="https://github.com/dcostersabin/djm">View djm</a></article>
+<article class="pr"><h3>Hound</h3><p class="meta">Rust, command line</p>
+<p>Sniffs out a project's dependencies and lists them as a software bill of materials, across ecosystems such as Cargo, npm and pip.</p>
+<pre>$ ./hound detect .
+# who let the deps out?</pre>
+<a href="https://github.com/dcostersabin/hound">View Hound</a></article>
+<article class="pr"><h3>Leak Seek</h3><p class="meta">Rust, command line</p>
+<p>Scans Git repositories and folders for hardcoded secrets, before someone less friendly does.</p>
+<pre>$ ./leakseek -g detect .
+# I can keep a secret. Can your repo?</pre>
+<a href="https://github.com/dcostersabin/leak-seek">View Leak Seek</a></article>
+</div>
+</div></section>
+
+<section class="band" id="projects"><div class="in secret">
+<div class="code" aria-hidden="true">403</div>
+<div><h2>Closed source: forbidden</h2>
+<p>This is where the client work would go. They're confidential, so here's a tasteful summary instead: <span class="bar" aria-hidden="true">a very impressive</span> <span class="bar" aria-hidden="true">system</span> that scaled to <span class="bar" aria-hidden="true">many users</span>.</p>
+<p>My projects are like good passwords: strong, unique, and not shared on a website. I'll happily talk about how I solve problems, though.</p></div>
+</div></section>
+
+<section class="band" id="terminal"><div class="in">
+<h2>Shell we talk?</h2>
+<p>You have guest access. Please don't try anything I would try.</p>
+<div class="chips" id="chips"><button>help</button><button>whoami</button><button>joke</button><button>sudo hire sabin</button><button>rm -rf /</button></div>
+<div class="term"><div id="out" role="log" tabindex="0" aria-label="Terminal output"></div>
+<form id="form"><label for="cmd">guest$</label><input id="cmd" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="type help"></form></div>
+</div></section>
+
+<section class="band" id="contact"><div class="in">
+<h2>Let's shake hands. Three ways.</h2>
+<ol class="shake"><li><b>You: SYN</b><br>"Hi, we need someone for backend or servers."</li><li><b>Me: SYN-ACK</b><br>"Hi, I do both. Is it DNS?"</li><li><b>You: ACK</b><br>"…it's DNS."</li></ol>
+<a class="btn" href="https://github.com/dcostersabin">Connect on GitHub</a>
+<p style="margin-top:20px">I'd offer UDP too, but you might not get it.</p>
+</div></section>
+
+<footer><div class="in"><span>Sabin Sharma. There's no place like 127.0.0.1.</span><button class="btn" id="kill">Do not press</button></div></footer>
+
+<dialog id="panic" aria-labelledby="pt"><h2 id="pt">You pressed it.</h2><pre id="log" role="status"></pre><button class="btn" id="back">Turn it off and on again</button></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const units=[...document.querySelectorAll('.u')];
+units.forEach(u=>u.onclick=()=>{units.forEach(x=>x.setAttribute('aria-pressed',x===u));$('note').textContent=u.dataset.n});
+
+const jokes=["Why do backend developers wear glasses? Because they can't C#.","There are 10 kinds of people: those who understand binary and those who don't.","I would tell you a joke about Kafka, but you'd have to wait for your partition.","A SQL query's favourite furniture? Tables. Obviously.","My server and I have a lot in common: we both crash without enough sleep().","I changed my password to 'incorrect'. Now I get a reminder every time.","Old sysadmins never die. They just become zombie processes."];
+let j=0,past=[],at=0;
+const cmds={
+help:()=>"whoami   experience   skills   projects   contact\njoke     dns          coffee   uptime     opensource   clear\n\nUndocumented features are left as an exercise for the attacker.",
+whoami:()=>"guest. But if you meant me: Sabin Sharma, backend engineer and sysadmin.\nTwo roles, one keyboard, zero spare HDMI cables.",
+experience:()=>"2023-now   Cloco Nepal Inc   Staff Senior Engineer\n2020-2023  Gurzu Inc         Lead Software Security Engineer\n2019-2020  Quantum Compilers PHP Developer",
+skills:()=>"Python, Go, Rust, PHP, Linux, Docker, Kubernetes, AWS, PostgreSQL, Kafka.\nCSS: segmentation fault (layout dumped)",
+projects:()=>"cat: projects: Permission denied\nNice try. This incident will be reported.",
+opensource:()=>"mitmproxy  PR 5790  merged\ndrf-yasg   PR 926   merged\ndjm        mine     Python\nhound      mine     Rust\nleak-seek  mine     Rust\nMerge conflicts: none. Inner conflicts: several.",
+contact:()=>"github.com/dcostersabin",
+joke:()=>jokes[j++%jokes.length],
+dns:()=>";; ANSWER SECTION:\nroot-cause.  300  IN  TXT  \"It was DNS.\"",
+coffee:()=>"HTTP 418: I'm a teapot. The sysadmin already drank the coffee.",
+uptime:()=>"up since 2019, 1 user, load average: coffee, coffee, more coffee",
+ls:()=>"backend/  servers/  puns/  projects (locked)",
+exit:()=>"There is no exit. This is vim now.",
+vim:()=>"You are now in vim. We'll send your family a postcard."
+};
+const print=(t,c)=>{const d=document.createElement('div');d.textContent=t;if(c)d.className=c;$('out').append(d);$('out').scrollTop=$('out').scrollHeight};
+const run=raw=>{
+const s=raw.trim();if(!s)return;
+past.push(s);at=past.length;print('guest$ '+s,'c');
+const k=s.toLowerCase();
+if(k==='clear'){$('out').replaceChildren();return}
+if(k.startsWith('sudo hire'))return print("[sudo] password for guest: ********\nAccess granted. Best command you'll run today.\nNext step: github.com/dcostersabin");
+if(k.startsWith('sudo'))return print("guest is not in the sudoers file. Santa has been notified.");
+if(k.startsWith('rm'))return print("rm: cannot remove '/': I have backups. And trust issues.");
+if(/^(cat|ls|cd)\b.*project/.test(k))return print(cmds.projects());
+print(Object.hasOwn(cmds,k)?cmds[k]():s+": command not found. Have you tried 'help'? Or therapy?");
+};
+$('form').onsubmit=e=>{e.preventDefault();run($('cmd').value);$('cmd').value=''};
+$('cmd').onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();at=Math.max(0,Math.min(past.length,at+(e.key==='ArrowUp'?-1:1)));$('cmd').value=past[at]||''}};
+$('chips').onclick=e=>{if(e.target.tagName==='BUTTON')run(e.target.textContent)};
+print("Welcome to sabin-prod-01. Last login: too late last night.\nType help, or press a command above.");
+
+const lines=["KERNEL PANIC: user cannot follow instructions","Checking disks... round","Checking network... it's DNS","Paging sysadmin... sysadmin is also the backend team","Restoring from backup... told you I had one","Ready to reboot."];
+let timer;
+const stop=()=>clearInterval(timer);
+$('kill').onclick=()=>{let i=0;stop();$('log').textContent=lines[i++];$('panic').showModal();timer=setInterval(()=>{$('log').textContent+='\n'+lines[i++];if(i>=lines.length)stop()},650)};
+$('back').onclick=()=>$('panic').close();
+$('panic').onclose=()=>{stop();$('kill').textContent='You pressed it'};
+}
+</script>
 </body>
 </html>
