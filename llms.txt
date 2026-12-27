@@ -1,0 +1,50 @@
+# Sabin Sharma
+
+> Sabin Sharma is a backend engineer and Linux system administrator in Nepal with 7+ years in Python, Go, AWS, Docker, Proxmox and security.
+
+## Summary
+
+- Roles: Backend engineer and Linux system administrator (also DevOps and infrastructure)
+- Experience: 7+ years, since January 2019
+- Current job: Staff Senior Engineer at Cloco Nepal Inc, since September 2024 (Senior Engineer there from September 2023)
+- Location: Nepal
+- Backend: Python (Django, FastAPI), Go, PHP (Laravel), Ruby on Rails, PostgreSQL, Redis, Kafka, multi-tenant and event-driven systems
+- Infrastructure: Linux (Amazon Linux, Ubuntu, Debian), Proxmox, KVM, Docker, Kubernetes on AWS EKS, AWS, Azure, GCP, Nginx
+- Operations: Managed and hardened 50+ client servers; on-call support, low-downtime migrations and incident response
+- Leadership: Led 5+ teams totalling 40–50 engineers
+- Education: Master's in Computer Science, Lincoln University College (2022–2024); Bachelor's in Information Management, National College of Computer Studies (2016–2021)
+- Open source: Merged pull requests in mitmproxy and drf-yasg; author of djm, Hound and Leak Seek
+
+## Employment
+
+- Cloco Nepal Inc, Staff Senior Engineer (Sep 2024 to present), Senior Engineer (Sep 2023 to Aug 2024). Architects multi-tenant, event-driven backends; manages and hardens client servers; directed the on-premise server network; established the security practice.
+- Gurzu Inc, Lead Software Security Engineer (Aug 2022 to Aug 2023), previously ML and software engineering roles from intern upward (from Nov 2020). Designed distributed systems that scale with queue demand; built Django and Rails APIs; ran customer-isolated workloads on Kubernetes.
+- Quantum Compilers Technologies, PHP Developer (Jan 2019 to Aug 2020). Built Laravel applications, REST APIs and role-based access control.
+
+## Skills
+
+- Languages: Python, Go, Rust, PHP, Ruby, Java, SQL, Bash
+- Backend: Django, FastAPI, Flask, Gin, Ruby on Rails, Laravel, Axum
+- Data and messaging: PostgreSQL, MySQL, MongoDB, Redis, Kafka, MQTT
+- Servers and cloud: Linux, Proxmox, KVM, Docker, Kubernetes, AWS, Azure, GCP, Nginx
+- Networking and security: MikroTik, OpenWrt, WireGuard, Cloudflare, Keycloak, fail2ban
+- Monitoring: Grafana, Prometheus, Splunk, ELK Stack
+
+## Open source
+
+- [mitmproxy PR 5790](https://github.com/mitmproxy/mitmproxy/pull/5790): merged December 2022; lets DumpMaster accept an event loop
+- [drf-yasg PR 926](https://github.com/axnsan12/drf-yasg/pull/926): merged July 2025; restores filter parameters with django-filter 25 and later
+- [djm](https://github.com/dcostersabin/djm): exports Django models as SQL migrations for Go and Rust tools
+- [Hound](https://github.com/dcostersabin/hound): software bill of materials tool in Rust
+- [Leak Seek](https://github.com/dcostersabin/leak-seek): hardcoded-secret scanner in Rust
+
+## Notes
+
+- Client work is confidential and is not listed.
+- The website uses jokes throughout. This file is the literal version.
+
+## Links
+
+- [Website](https://dcostersabin.github.io/)
+- [LinkedIn](https://www.linkedin.com/in/sabin-sharma-398a63192/)
+- [GitHub](https://github.com/dcostersabin)
